@@ -11,8 +11,7 @@ Application web de réservation des salles du campus (Node.js 26, Express, Postg
 ## Démarrer en 3 commandes
 
 ```bash
-git clone https://github.com/salagreg/resa.git
-cd resa
+git clone https://github.com/salagreg/resa.git && cd resa
 cp .env.example .env        # puis remplace PGPASSWORD (lettres et chiffres uniquement)
 docker compose up --build
 ```
@@ -64,3 +63,5 @@ Commence par `npm run doctor`.
 | `Cannot connect to the Docker daemon`        | Lance Docker Desktop (Linux : `sudo systemctl start docker`).                                               |
 
 ## Équipe
+
+- Gregory Sala ([@salagreg](https://github.com/salagreg))
