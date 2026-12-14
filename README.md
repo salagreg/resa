@@ -84,7 +84,7 @@ Le hook `commit-msg` (commitlint) refuse les messages non conformes, par exemple
 
 ### Qualité du code
 
-Le hook `pre-commit` (lint-staged) lance ESLint et Prettier sur les seuls fichiers indexés.
+Le hook `pre-commit` (lint-staged) lance secretlint, ESLint et Prettier sur les seuls fichiers indexés : un secret (mot de passe, jeton, chaîne de connexion) bloque le commit.
 
 ## Équipe
 
