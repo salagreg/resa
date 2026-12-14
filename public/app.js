@@ -27,7 +27,7 @@ function render(bookings) {
     ...bookings.map((b) => {
       const title = element("div");
       title.append(element("b", b.room), ` — ${b.title}`);
-      const item = element("div", "", "booking");
+      const item = element("li", "", "booking");
       item.append(
         title,
         element(
@@ -52,7 +52,8 @@ async function search() {
   render(await res.json());
 }
 
-async function book() {
+async function book(event) {
+  event.preventDefault();
   const body = {
     roomId: document.getElementById("room").value,
     title: document.getElementById("title").value,
@@ -65,14 +66,14 @@ async function book() {
     body: JSON.stringify(body),
   });
   const data = await res.json();
-  document.getElementById("message").textContent = res.ok
-    ? "Réservation enregistrée"
-    : data.error;
+  const message = document.getElementById("message");
+  message.textContent = res.ok ? "Réservation enregistrée" : data.error;
+  message.className = res.ok ? "success" : "error";
   loadBookings();
 }
 
-document.querySelector(".btn").addEventListener("click", book);
-document.getElementById("q").addEventListener("keyup", search);
+document.getElementById("booking-form").addEventListener("submit", book);
+document.getElementById("q").addEventListener("input", search);
 
 loadRooms();
 loadBookings();
