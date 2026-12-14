@@ -1,1 +1,6 @@
+# git add -f contourne .gitignore, et secretlint ne reconnaît pas PGPASSWORD=…
+if git diff --cached --name-only --diff-filter=d | grep -qE '(^|/)\.env$'; then
+  echo "❌ .env ne doit jamais être commité : git restore --staged .env"
+  exit 1
+fi
 npx --no -- lint-staged --concurrent false
