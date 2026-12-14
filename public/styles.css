@@ -21,13 +21,16 @@ body {
   vertical-align: middle;
 }
 .container {
-  width: 960px;
+  max-width: 960px;
   margin: 20px auto;
+  padding: 0 16px;
   display: flex;
   gap: 20px;
 }
 .panel {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   border: 1px solid #eee;
   padding: 16px;
 }
@@ -88,4 +91,10 @@ select {
 }
 .success {
   color: #1b6e35;
+}
+
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+  }
 }
