@@ -62,6 +62,24 @@ Commence par `npm run doctor`.
 | Linux : `permission denied ... docker.sock`  | `sudo usermod -aG docker $USER`, puis déconnecte-toi et reconnecte-toi.                                      |
 | `Cannot connect to the Docker daemon`        | Lance Docker Desktop (Linux : `sudo systemctl start docker`).                                               |
 
+## Contribuer
+
+1. Pars de `main` à jour et crée une branche par ticket : `feat/<ticket>-<sujet>`, `fix/<ticket>-<sujet>`…
+2. `npm install` active les hooks Git (Husky).
+3. Ouvre une pull request vers `main` et référence le ticket (`Closes #12`).
+
+### Messages de commit
+
+Le projet suit [Conventional Commits](https://www.conventionalcommits.org/fr/) : `type(portée): description`.
+
+- Types : `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- Description à l'impératif, en minuscule, sans point final ; première ligne de 72 caractères maximum.
+- Changement incompatible : `!` après le type ou `BREAKING CHANGE:` en pied de message.
+
+Exemple : `fix(reservations): refuser les créneaux qui se chevauchent`
+
+Le hook `commit-msg` (commitlint) refuse les messages non conformes, par exemple `git commit -m "update"`.
+
 ## Équipe
 
 - Gregory Sala ([@salagreg](https://github.com/salagreg))
