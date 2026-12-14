@@ -21,16 +21,14 @@ function minutesOfDay(date) {
 }
 
 function overlaps(a, b) {
-  return (
-    (a.start >= b.start && a.start < b.end) ||
-    (a.end > b.start && a.end <= b.end)
-  );
+  return a.start < b.end && b.start < a.end;
 }
 
 function checkRules(booking, existing) {
   const start = toDate(booking.start);
   const end = toDate(booking.end);
   if (
+    start.toDateString() !== end.toDateString() ||
     minutesOfDay(start) < OPENING_HOUR * 60 ||
     minutesOfDay(end) > CLOSING_HOUR * 60
   ) {
