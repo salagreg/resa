@@ -48,6 +48,7 @@ npm run dev                 # http://localhost:3000, redémarre à chaque modifi
 | `npm start`      | Lance le serveur                                                        |
 | `npm run dev`    | Lance le serveur et le redémarre à chaque modification (`node --watch`) |
 | `npm run doctor` | Vérifie ton poste : Node, npm, git, Docker, `.env` non versionné        |
+| `npm test`       | Lance les tests unitaires (Jest)                                        |
 | `npm run lint`   | Analyse le code avec ESLint                                             |
 | `npm run format` | Formate tout le projet avec Prettier                                    |
 
