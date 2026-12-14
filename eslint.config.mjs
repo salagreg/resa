@@ -1,0 +1,25 @@
+import js from "@eslint/js";
+import prettier from "eslint-config-prettier";
+import globals from "globals";
+
+export default [
+  { ignores: ["node_modules/", "coverage/"] },
+  js.configs.recommended,
+  {
+    files: ["src/**/*.js"],
+    languageOptions: { sourceType: "commonjs", globals: globals.node },
+    rules: {
+      // Express reconnaît un gestionnaire d'erreurs à ses 4 paramètres
+      "no-unused-vars": ["error", { argsIgnorePattern: "^(next|_)" }],
+    },
+  },
+  {
+    files: ["public/**/*.js"],
+    languageOptions: { sourceType: "script", globals: globals.browser },
+  },
+  {
+    files: ["**/*.mjs"],
+    languageOptions: { sourceType: "module", globals: globals.node },
+  },
+  prettier,
+];

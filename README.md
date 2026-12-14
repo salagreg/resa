@@ -22,13 +22,13 @@ Ouvre <http://localhost:3000> : les salles F204, F205… et les réservations s'
 
 `.env` n'est **jamais** versionné ; le modèle est [.env.example](.env.example). La bibliothèque `pg` lit directement les variables `PG*`.
 
-| Variable                | Rôle                                  | Valeur en local    |
-| ----------------------- | ------------------------------------- | ------------------ |
-| `PORT`                  | port de l'application                 | `3000`             |
-| `PGHOST`                | hôte PostgreSQL                       | `localhost`        |
-| `PGPORT`                | port PostgreSQL publié sur ta machine | `5433`             |
-| `PGUSER` / `PGDATABASE` | utilisateur et base                   | `resa` / `resa`    |
-| `PGPASSWORD`            | mot de passe                          | à choisir          |
+| Variable                | Rôle                                  | Valeur en local |
+| ----------------------- | ------------------------------------- | --------------- |
+| `PORT`                  | port de l'application                 | `3000`          |
+| `PGHOST`                | hôte PostgreSQL                       | `localhost`     |
+| `PGPORT`                | port PostgreSQL publié sur ta machine | `5433`          |
+| `PGUSER` / `PGDATABASE` | utilisateur et base                   | `resa` / `resa` |
+| `PGPASSWORD`            | mot de passe                          | à choisir       |
 
 Dans Docker Compose, `PGHOST` et `PGPORT` sont surchargés (`db` et `5432`) : dans le réseau Compose, la base est joignable par le nom de son service.
 
@@ -43,24 +43,26 @@ npm run dev                 # http://localhost:3000, redémarre à chaque modifi
 
 ## Scripts npm
 
-| Commande         | Effet                                                                       |
-| ---------------- | --------------------------------------------------------------------------- |
-| `npm start`      | Lance le serveur                                                            |
-| `npm run dev`    | Lance le serveur et le redémarre à chaque modification (`node --watch`)     |
-| `npm run doctor` | Vérifie ton poste : Node, npm, git, Docker, `.env` non versionné            |
+| Commande         | Effet                                                                   |
+| ---------------- | ----------------------------------------------------------------------- |
+| `npm start`      | Lance le serveur                                                        |
+| `npm run dev`    | Lance le serveur et le redémarre à chaque modification (`node --watch`) |
+| `npm run doctor` | Vérifie ton poste : Node, npm, git, Docker, `.env` non versionné        |
+| `npm run lint`   | Analyse le code avec ESLint                                             |
+| `npm run format` | Formate tout le projet avec Prettier                                    |
 
 ## Dépannage
 
 Commence par `npm run doctor`.
 
-| Symptôme                                     | Solution                                                                                                     |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `port is already allocated` / `EADDRINUSE`   | Port déjà utilisé : change `PORT` (application) ou `PGPORT` (base) dans `.env`.                              |
-| `password authentication failed`             | Le volume garde l'ancien mot de passe : `docker compose down -v`, puis `docker compose up --build`.          |
-| Modification de `db/init.sql` sans effet     | `init.sql` ne s'exécute que sur un volume vide : `docker compose down -v` pour réinitialiser la base.        |
-| `Variables d'environnement manquantes`       | `.env` absent ou incomplet : `cp .env.example .env`.                                                         |
-| Linux : `permission denied ... docker.sock`  | `sudo usermod -aG docker $USER`, puis déconnecte-toi et reconnecte-toi.                                      |
-| `Cannot connect to the Docker daemon`        | Lance Docker Desktop (Linux : `sudo systemctl start docker`).                                               |
+| Symptôme                                    | Solution                                                                                              |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `port is already allocated` / `EADDRINUSE`  | Port déjà utilisé : change `PORT` (application) ou `PGPORT` (base) dans `.env`.                       |
+| `password authentication failed`            | Le volume garde l'ancien mot de passe : `docker compose down -v`, puis `docker compose up --build`.   |
+| Modification de `db/init.sql` sans effet    | `init.sql` ne s'exécute que sur un volume vide : `docker compose down -v` pour réinitialiser la base. |
+| `Variables d'environnement manquantes`      | `.env` absent ou incomplet : `cp .env.example .env`.                                                  |
+| Linux : `permission denied ... docker.sock` | `sudo usermod -aG docker $USER`, puis déconnecte-toi et reconnecte-toi.                               |
+| `Cannot connect to the Docker daemon`       | Lance Docker Desktop (Linux : `sudo systemctl start docker`).                                         |
 
 ## Contribuer
 
@@ -79,6 +81,10 @@ Le projet suit [Conventional Commits](https://www.conventionalcommits.org/fr/) :
 Exemple : `fix(reservations): refuser les créneaux qui se chevauchent`
 
 Le hook `commit-msg` (commitlint) refuse les messages non conformes, par exemple `git commit -m "update"`.
+
+### Qualité du code
+
+Le hook `pre-commit` (lint-staged) lance ESLint et Prettier sur les seuls fichiers indexés.
 
 ## Équipe
 
