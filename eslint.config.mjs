@@ -1,10 +1,12 @@
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier";
+import security from "eslint-plugin-security";
 import globals from "globals";
 
 export default [
   { ignores: ["node_modules/", "coverage/"] },
   js.configs.recommended,
+  security.configs.recommended,
   {
     files: ["src/**/*.js"],
     languageOptions: { sourceType: "commonjs", globals: globals.node },
