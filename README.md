@@ -71,6 +71,8 @@ Commence par `npm run doctor`.
 2. `npm install` active les hooks Git (Husky).
 3. Ouvre une pull request vers `main` et référence le ticket (`Closes #12`).
 
+Un ticket se commence selon la [Definition of Ready](docs/definition-of-ready.md) et se termine selon la [Definition of Done](docs/definition-of-done.md).
+
 ### Messages de commit
 
 Le projet suit [Conventional Commits](https://www.conventionalcommits.org/fr/) : `type(portée): description`.
